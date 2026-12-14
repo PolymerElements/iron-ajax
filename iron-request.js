@@ -283,7 +283,9 @@ Polymer({
 
       // In IE, `xhr.responseType` is an empty string when the response
       // returns. Hence, caching it as `xhr._responseType`.
-      xhr.responseType = xhr._responseType = handleAs;
+      xhr._responseType = handleAs;
+      // 'xml' is not a valid responseType, so request a 'document' instead.
+      xhr.responseType = handleAs === 'xml' ? 'document' : handleAs;
 
       // Cache the JSON prefix, if it exists.
       if (!!options.jsonPrefix) {

@@ -185,7 +185,15 @@ subject to an additional IP rights grant found at http://polymer.github.io/PATEN
           });
         });
 
-        
+        test('handleAs xml is mapped to the document responseType', function() {
+          var options = Object.create(successfulRequestOptions);
+          options.handleAs = 'xml';
+          request.send(options);
+          expect(request.xhr.responseType).to.be.equal('document');
+          expect(request.xhr._responseType).to.be.equal('xml');
+          server.respond();
+          return request.completes;
+        });
 
         test(
             'setting jsonPrefix correctly strips it from the response', function() {
